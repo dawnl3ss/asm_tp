@@ -12,7 +12,10 @@ _start:
 	mov rdx, 4
 	syscall
 
-	cmp word [buff], 0x3234
+	cmp word [buff], "42"
+	jne .nequal
+
+	cmp byte [buff+2], 10
 	jne .nequal
 
 	mov rax, 1
