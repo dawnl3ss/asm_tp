@@ -1,18 +1,18 @@
 global _start
 
-section .data
-buff:	db 0, 0, 0, 0
+section .bss
+buff:	resb 512
 
 section .text
 _start:
 	mov rax, 0
 	mov rdi, 0
 	mov rsi, buff
-	mov rdx, 4
+	mov rdx, 512
 	syscall
 
 	mov rcx, 0
-	cmp byte [buff], "-"
+	cmp byte [rel buff], "-"
 	je .inc
 .inc:
 	inc rcx
