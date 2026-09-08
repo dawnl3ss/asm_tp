@@ -1,8 +1,10 @@
 global _start
 
+section .bss
+buff:	resb 4
+
 section .data
-buff:	db 0, 0, 0, 0
-res: 	db "1337", 10
+res: 	db 0x31, 0x33, 0x33, 0x37, 0x0A
 
 section .text
 _start:
