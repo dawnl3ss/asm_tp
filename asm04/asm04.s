@@ -5,14 +5,12 @@ buff:	db 0, 0, 0, 0
 
 section .text
 _start:
-	; sys_read to get the input
 	mov rax, 0
 	mov rdi, 0
 	mov rsi, buff
 	mov rdx, 4
 	syscall
 
-	; loop to check if the input is a number ot not
 	mov rcx, 0
 .loop:
 	cmp byte [buff + rcx], 10
@@ -28,7 +26,6 @@ _start:
 	jmp .loop
 	
 .end:
-	; we decrement rax because if not, its gonna be 'len' + \n
 	dec rax
 	dec rax
 	movzx rbx, byte [buff + rax]
