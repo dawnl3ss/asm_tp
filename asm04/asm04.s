@@ -12,9 +12,16 @@ _start:
 	syscall
 
 	mov rcx, 0
+	cmp byte [buff], "-"
+	je .inc
+.inc:
+	inc rcx
 .loop:
 	cmp byte [buff + rcx], 10
 	je .end
+
+	cmp byte [buff + rcx], "-"
+	je .loop
 	
 	cmp byte [buff + rcx], "0"
 	jb .nan
