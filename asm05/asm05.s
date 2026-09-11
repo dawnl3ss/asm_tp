@@ -2,6 +2,9 @@ global _start
 	
 section .text
 _start:
+	cmp qword [rsp], 2
+	jb .end
+
 	mov r12, [rsp + 16]
 
 .loop:
