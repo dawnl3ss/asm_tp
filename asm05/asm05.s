@@ -1,4 +1,7 @@
 global _start
+
+section .data
+nline:	db 10
 	
 section .text
 _start:
@@ -21,6 +24,13 @@ _start:
 	jmp .loop
 
 .end:
+
+	mov rax, 1
+	mov rdi, 1
+	mov rsi, nline
+	mov rdx, 1
+	syscall
+
 	mov rax, 60
 	mov rdi, 0
 	syscall
