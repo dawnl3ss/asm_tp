@@ -5,9 +5,13 @@ buff:	resb 512
 
 section .text
 _start:
-	cmp qword [rsp], 3
-	jb .end
 
+	cmp qword [rsp], 3
+	jb .err
+
+	cmp qword [rsp], 3
+	ja .err
+	
 	mov r12, [rsp + 16]
 	mov r13, [rsp + 24]
 
@@ -27,10 +31,10 @@ _start:
 	je .next1
 
 	cmp byte [r12 + rcx], '0'
-	jb .end
+	jb .err
 
 	cmp byte [r12 + rcx], '9'
-	ja .end
+	ja .err
 
 	movzx rbx, byte [r12 + rcx]
 	sub rbx, '0'
@@ -60,10 +64,10 @@ _start:
 	je .next3
 
 	cmp byte [r13 + rcx], '0'
-	jb .end
+	jb .err
 
 	cmp byte [r13 + rcx], '9'
-	ja .end
+	ja .err
 
 	movzx rbx, byte [r13 + rcx]
 	sub rbx, '0'
@@ -82,7 +86,7 @@ _start:
 .add:
 	add r14, r15
 
-	lea rsi, [buff + 511]
+	lea rsi, [rel buff + 511]
 	mov byte [rsi], 10
 	dec rsi
 
@@ -117,7 +121,7 @@ _start:
 .write:
 	inc rsi
 
-	lea rdx, [buff + 512]
+	lea rdx, [rel buff + 512]
 	sub rdx, rsi
 
 	mov rax, 1
@@ -127,5 +131,10 @@ _start:
 .end:
 	mov rax, 60
 	mov rdi, 0
+	syscall
+
+.err:
+	mov rax, 60
+	mov rdi, 1
 	syscall
 
