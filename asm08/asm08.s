@@ -3,6 +3,9 @@ global _start
 section .bss
 buff:	resb 512
 
+section .data
+nline: 	db 0x0A
+
 section .text
 _start:
 	cmp qword [rsp], 2
@@ -68,10 +71,10 @@ _start:
 .convertstr:
 	xor rdx, rdx
    	div rcx
-    add dl, '0'
-    dec rsi
+    	add dl, '0'
+    	dec rsi
    	mov [rsi], dl
-    test rax, rax
+   	test rax, rax
    	jnz .convertstr
 	
 	mov rdx, rbx
@@ -79,6 +82,12 @@ _start:
 
 	mov rax, 1
 	mov rdi, 1
+	syscall
+
+	mov rax, 1
+	mov rdi, 1
+	mov rsi, nline
+	mov rdx, 1
 	syscall
 	
 	mov rax, 60
