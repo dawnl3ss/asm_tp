@@ -68,13 +68,12 @@ _start:
 .convertstr:
 	xor rdx, rdx
    	div rcx
-    	add dl, '0'
-    	dec rsi
+    add dl, '0'
+    dec rsi
    	mov [rsi], dl
-    	test rax, rax
+    test rax, rax
    	jnz .convertstr
 	
-	;syswrite du res
 	mov rdx, rbx
 	sub rdx, rsi
 
@@ -82,7 +81,6 @@ _start:
 	mov rdi, 1
 	syscall
 	
-	;sysexit
 	mov rax, 60
 	xor rdi, rdi
 	syscall
