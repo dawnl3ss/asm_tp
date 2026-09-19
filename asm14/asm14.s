@@ -12,8 +12,8 @@ _start:
 	
 	mov rax, 2
 	mov rdi, r8
-	mov rsi, 0102h
-	mov rdx, 0644h
+	mov rsi, 65
+	mov rdx, 0644q
 	syscall
 
 	test rax, rax
