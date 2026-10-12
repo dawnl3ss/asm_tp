@@ -12,7 +12,7 @@ _start:
 	
 	mov rax, 2
 	mov rdi, r8
-	mov rsi, 65
+	mov rsi, 577
 	mov rdx, 0644q
 	syscall
 
