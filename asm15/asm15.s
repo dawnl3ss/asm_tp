@@ -1,0 +1,118 @@
+BITS 64
+global _start
+
+section .bss
+buff:	resb 512
+
+section .text
+_start:
+	cmp qword [rsp], 2
+	jne .err
+
+	xor rcx, rcx
+	mov r12, [rsp + 16]
+	
+	cmp byte [r12], '-'
+	jne .isnum
+	or r15, 1
+	mov rcx, 1
+
+
+.isnum:
+	cmp byte [r12 + rcx], 0x00
+	je .check
+
+	cmp byte [r12 + rcx], 0x30
+	jb .nan
+
+	cmp byte [r12 + rcx], 0x39
+	ja .nan
+
+	inc rcx
+	jmp .isnum
+.check:
+	test r15, 1
+	jz .toint
+	cmp rcx, 1
+	je .nan
+.toint:
+	xor rbx, rbx
+	xor r8, r8
+	test r15, 1
+	jz .convert
+	mov rbx, 1
+.convert:
+	cmp rbx, rcx
+	je .sign
+
+	imul r8, 10
+	movzx rdx, byte [r12 + rbx]
+	sub rdx, 0x30
+	add r8, rdx
+	
+	inc rbx
+	jmp .convert
+.sign:
+	test r15, 1
+	jz .next
+	neg r8
+
+
+.next:
+	mov rax, 0
+	mov rdi, 0
+	mov rsi, buff
+	mov rdx, 512
+	syscall
+
+	mov r9, rax
+	xor r10, r10
+
+.encrypt:
+
+	cmp r10, r9
+	jge .end
+
+	movzx rax, byte [buff + r10]
+	cmp rax, 0x0a
+	je .skip
+
+	add rax, r8
+	mov rbx, 128
+	cqo
+	idiv rbx
+	mov rax, rdx
+	test rax, rax
+	jns .wrap_done
+	add rax, 128
+.wrap_done:
+	mov [buff + r10], al
+
+	mov rax, 1
+	mov rdi, 1
+	lea rsi, [buff + r10]
+	mov rdx, 1
+	syscall
+
+	inc r10
+	jmp .encrypt
+
+.skip:
+	inc r10
+	jmp .encrypt
+
+
+.end:
+	mov rax, 60
+	mov rdi, 0
+	syscall
+
+.nan:
+	mov rax, 60
+	mov rdi, 1
+	syscall
+
+.err:
+	mov rax, 60
+	mov rdi, 2
+	syscall
