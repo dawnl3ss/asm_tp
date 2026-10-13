@@ -79,6 +79,13 @@ _start:
 	mov r9, rax
 	xor r10, r10
 
+	test r9, r9
+	jz .end
+	cmp r9, 1
+	jne .encrypt
+	cmp byte [rel buff], 0x0A
+	je .end
+
 .encrypt:
 
 	cmp r10, r9
@@ -137,15 +144,10 @@ _start:
 	jmp .encrypt
 
 .end:
-	mov rax, 1
-	mov rdi, 1
-	mov rsi, nl
-	mov rdx, 1
-	syscall
-
 	mov rax, 60
 	mov rdi, 0
 	syscall
+
 
 .nan:
 	mov rax, 60
