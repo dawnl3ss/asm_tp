@@ -88,20 +88,37 @@ _start:
 	cmp rax, 0x0a
 	je .skip
 
+	cmp rax, 'A'
+	jb .print
+	cmp rax, 'Z'
+	ja .check_lower
+	sub rax, 'A'
+	add rax, r8
+	mov rbx, 26
+	cqo
+	idiv rbx
+	test rdx, rdx
+	jns .wrap_upper
+	add rdx, 26
+.wrap_upper:
+	add rdx, 'A'
+	mov [buff + r10], dl
+	jmp .print
+
+.check_lower:
 	cmp rax, 'a'
 	jb .print
 	cmp rax, 'z'
 	ja .print
-
 	sub rax, 'a'
 	add rax, r8
 	mov rbx, 26
 	cqo
 	idiv rbx
 	test rdx, rdx
-	jns .wrap_done
+	jns .wrap_lower
 	add rdx, 26
-.wrap_done:
+.wrap_lower:
 	add rdx, 'a'
 	mov [buff + r10], dl
 
