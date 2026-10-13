@@ -80,11 +80,11 @@ _start:
 	xor r10, r10
 
 	test r9, r9
-	jz .end
+	jz .exit
 	cmp r9, 1
 	jne .encrypt
 	cmp byte [rel buff], 0x0A
-	je .end
+	je .exit
 
 .encrypt:
 
@@ -144,6 +144,12 @@ _start:
 	jmp .encrypt
 
 .end:
+	mov rax, 1
+	mov rdi, 1
+	mov rsi, nl
+	mov rdx, 1
+	syscall
+.exit:
 	mov rax, 60
 	mov rdi, 0
 	syscall
