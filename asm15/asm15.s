@@ -62,6 +62,15 @@ _start:
 
 
 .next:
+	mov rax, r8
+	mov rbx, 26
+	cqo
+	idiv rbx
+	mov r8, rdx
+	test r8, r8
+	jns .read
+	add r8, 26
+.read:
 	mov rax, 0
 	mov rdi, 0
 	mov rsi, buff
