@@ -1,4 +1,3 @@
-BITS 64
 global _start
 
 section .bss
@@ -89,17 +88,24 @@ _start:
 	cmp rax, 0x0a
 	je .skip
 
+	cmp rax, 'a'
+	jb .print
+	cmp rax, 'z'
+	ja .print
+
+	sub rax, 'a'
 	add rax, r8
-	mov rbx, 128
+	mov rbx, 26
 	cqo
 	idiv rbx
-	mov rax, rdx
-	test rax, rax
+	test rdx, rdx
 	jns .wrap_done
-	add rax, 128
+	add rdx, 26
 .wrap_done:
-	mov [buff + r10], al
+	add rdx, 'a'
+	mov [buff + r10], dl
 
+.print:
 	mov rax, 1
 	mov rdi, 1
 	lea rsi, [buff + r10]
