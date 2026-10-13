@@ -4,6 +4,9 @@ global _start
 section .bss
 buff:	resb 512
 
+section .data
+nl:	db 0x0A
+
 section .text
 _start:
 	cmp qword [rsp], 2
@@ -101,8 +104,13 @@ _start:
 	inc r10
 	jmp .encrypt
 
-
 .end:
+	mov rax, 1
+	mov rdi, 1
+	mov rsi, nl
+	mov rdx, 1
+	syscall
+
 	mov rax, 60
 	mov rdi, 0
 	syscall
